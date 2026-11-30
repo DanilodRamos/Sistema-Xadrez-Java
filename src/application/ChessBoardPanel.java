@@ -42,6 +42,14 @@ public class ChessBoardPanel extends JPanel {
 	private ImageIcon bolsonaroKingIcon;
 	private ImageIcon janjaQueenIcon;
 	private ImageIcon michelleQueenIcon;
+	private ImageIcon alckminRookIcon;
+	private ImageIcon haddadRookIcon;
+	private ImageIcon tarcisioRookIcon;
+	private ImageIcon eduardoRookIcon;
+	private Rook alckminRook;
+	private Rook haddadRook;
+	private Rook tarcisioRook;
+	private Rook eduardoRook;
 
 	private ChessPosition selectedPosition;
 	private boolean[][] possibleMoves;
@@ -53,6 +61,14 @@ public class ChessBoardPanel extends JPanel {
 	public ChessBoardPanel(ChessMatch chessMatch) {
 
 		this.chessMatch = chessMatch;
+		// Identifica cada torre pela posição inicial
+		ChessPiece[][] pieces = chessMatch.getPieces();
+
+		alckminRook = (Rook) pieces[7][0];
+		haddadRook = (Rook) pieces[7][7];
+
+		tarcisioRook = (Rook) pieces[0][0];
+		eduardoRook = (Rook) pieces[0][7];
 		URL imageURL = getClass().getResource("/images/rei-lula.png");
 
 		if (imageURL != null) {
@@ -93,6 +109,18 @@ public class ChessBoardPanel extends JPanel {
 
 			michelleQueenIcon = new ImageIcon(scaledImage);
 		}
+		// Carrega a imagem da Torre Alckmin
+		alckminRookIcon = loadPieceImage("/images/torre-alckmin.png");
+
+		// Carrega a imagem da Torre Haddad
+		haddadRookIcon = loadPieceImage("/images/torre-haddad.png");
+
+		// Carrega a imagem da Torre Tarcísio
+		tarcisioRookIcon = loadPieceImage("/images/torre-tarcisio.png");
+
+		// Carrega a imagem da Torre Eduardo Bolsonaro
+		eduardoRookIcon = loadPieceImage("/images/torre-eduardo.png");
+
 		setLayout(new GridLayout(8, 8));
 
 		setLayout(new GridLayout(8, 8));
@@ -123,6 +151,23 @@ public class ChessBoardPanel extends JPanel {
 		}
 
 		updateBoard();
+	}
+	// Método para carregar e redimensionar imagens das peças
+	private ImageIcon loadPieceImage(String path) {
+
+	    URL imageURL = getClass().getResource(path);
+
+	    if (imageURL == null) {
+	        return null;
+	    }
+
+	    ImageIcon originalIcon = new ImageIcon(imageURL);
+
+	    Image scaledImage = originalIcon.getImage().getScaledInstance(
+	        80, 80, Image.SCALE_SMOOTH
+	    );
+
+	    return new ImageIcon(scaledImage);
 	}
 
 	private Color getSquareColor(int row, int col) {
@@ -181,81 +226,93 @@ public class ChessBoardPanel extends JPanel {
 		}
 	}
 
-
 	// Atualiza o tabuleiro
 	public void updateBoard() {
 
-	    ChessPiece[][] pieces = chessMatch.getPieces();
+		ChessPiece[][] pieces = chessMatch.getPieces();
 
-	    for (int row = 0; row < 8; row++) {
+		for (int row = 0; row < 8; row++) {
 
-	        for (int col = 0; col < 8; col++) {
+			for (int col = 0; col < 8; col++) {
 
-	            ChessPiece piece = pieces[row][col];
+				ChessPiece piece = pieces[row][col];
 
-	            // Restaura a cor original da casa
-	            squares[row][col].setBackground(getSquareColor(row, col));
+				// Restaura a cor original da casa
+				squares[row][col].setBackground(getSquareColor(row, col));
 
-	            if (piece == null) {
+				if (piece == null) {
 
-	                squares[row][col].setText("");
-	                squares[row][col].setIcon(null);
+					squares[row][col].setText("");
+					squares[row][col].setIcon(null);
 
-	            } else if (piece instanceof King
-	                    && piece.getColor() == chess.Color.WHITE
-	                    && lulaKingIcon != null) {
+				} else if (piece instanceof King && piece.getColor() == chess.Color.WHITE && lulaKingIcon != null) {
 
-	                // Exibe o Rei Lula
-	                squares[row][col].setText("");
-	                squares[row][col].setIcon(lulaKingIcon);
+					// Exibe o Rei Lula
+					squares[row][col].setText("");
+					squares[row][col].setIcon(lulaKingIcon);
 
-	            } else if (piece instanceof King
-	                    && piece.getColor() == chess.Color.BLACK
-	                    && bolsonaroKingIcon != null) {
+				} else if (piece instanceof King && piece.getColor() == chess.Color.BLACK
+						&& bolsonaroKingIcon != null) {
 
-	                // Exibe o Rei Bolsonaro
-	                squares[row][col].setText("");
-	                squares[row][col].setIcon(bolsonaroKingIcon);
+					// Exibe o Rei Bolsonaro
+					squares[row][col].setText("");
+					squares[row][col].setIcon(bolsonaroKingIcon);
 
-	            } else if (piece instanceof Queen
-	                    && piece.getColor() == chess.Color.WHITE
-	                    && janjaQueenIcon != null) {
+				} else if (piece instanceof Queen && piece.getColor() == chess.Color.WHITE && janjaQueenIcon != null) {
 
-	                // Exibe a Rainha Janja
-	                squares[row][col].setText("");
-	                squares[row][col].setIcon(janjaQueenIcon);
+					// Exibe a Rainha Janja
+					squares[row][col].setText("");
+					squares[row][col].setIcon(janjaQueenIcon);
 
-	            } else if (piece instanceof Queen
-	                    && piece.getColor() == chess.Color.BLACK
-	                    && michelleQueenIcon != null) {
+				} else if (piece instanceof Queen && piece.getColor() == chess.Color.BLACK
+						&& michelleQueenIcon != null) {
 
-	                // Exibe a Rainha Michelle
-	                squares[row][col].setText("");
-	                squares[row][col].setIcon(michelleQueenIcon);
+					// Exibe a Rainha Michelle
+					squares[row][col].setText("");
+					squares[row][col].setIcon(michelleQueenIcon);
 
-	            } else {
+				} else if (piece == alckminRook && alckminRookIcon != null) {
 
-	                squares[row][col].setIcon(null);
-	                squares[row][col].setText(getPieceSymbol(piece));
+					// Exibe a Torre Alckmin
+					squares[row][col].setText("");
+					squares[row][col].setIcon(alckminRookIcon);
 
-	            }
+				} else if (piece == haddadRook && haddadRookIcon != null) {
 
-	            // Destaca os movimentos possíveis
-	            if (possibleMoves != null && possibleMoves[row][col]) {
-	                squares[row][col].setBackground(POSSIBLE_MOVE);
-	            }
+					// Exibe a Torre Haddad
+					squares[row][col].setText("");
+					squares[row][col].setIcon(haddadRookIcon);
 
-	            // Destaca a peça selecionada
-	            if (selectedPosition != null
-	                    && 8 - selectedPosition.getRow() == row
-	                    && selectedPosition.getColumn() - 'a' == col) {
+				} else if (piece == tarcisioRook && tarcisioRookIcon != null) {
 
-	                squares[row][col].setBackground(SELECTED_SQUARE);
-	            }
-	        }
-	    }
+					// Exibe a Torre Tarcísio
+					squares[row][col].setText("");
+					squares[row][col].setIcon(tarcisioRookIcon);
+
+				} else if (piece == eduardoRook && eduardoRookIcon != null) {
+
+					// Exibe a Torre Eduardo Bolsonaro
+					squares[row][col].setText("");
+					squares[row][col].setIcon(eduardoRookIcon);
+
+				} else {
+
+					// Exibe as demais peças com símbolos tradicionais
+					squares[row][col].setIcon(null);
+					squares[row][col].setText(getPieceSymbol(piece));
+				}
+
+				// Destaca os movimentos possíveis
+
+				// Destaca a peça selecionada
+				if (selectedPosition != null && 8 - selectedPosition.getRow() == row
+						&& selectedPosition.getColumn() - 'a' == col) {
+
+					squares[row][col].setBackground(SELECTED_SQUARE);
+				}
+			}
+		}
 	}
-
 
 	private String getPieceSymbol(ChessPiece piece) {
 
