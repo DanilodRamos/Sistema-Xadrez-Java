@@ -42,14 +42,10 @@ public class ChessBoardPanel extends JPanel {
 	private ImageIcon bolsonaroKingIcon;
 	private ImageIcon janjaQueenIcon;
 	private ImageIcon michelleQueenIcon;
+	
+	// Imagens das torres políticas
 	private ImageIcon alckminRookIcon;
-	private ImageIcon haddadRookIcon;
 	private ImageIcon tarcisioRookIcon;
-	private ImageIcon eduardoRookIcon;
-	private Rook alckminRook;
-	private Rook haddadRook;
-	private Rook tarcisioRook;
-	private Rook eduardoRook;
 
 	private ChessPosition selectedPosition;
 	private boolean[][] possibleMoves;
@@ -64,11 +60,7 @@ public class ChessBoardPanel extends JPanel {
 		// Identifica cada torre pela posição inicial
 		ChessPiece[][] pieces = chessMatch.getPieces();
 
-		alckminRook = (Rook) pieces[7][0];
-		haddadRook = (Rook) pieces[7][7];
-
-		tarcisioRook = (Rook) pieces[0][0];
-		eduardoRook = (Rook) pieces[0][7];
+		
 		URL imageURL = getClass().getResource("/images/rei-lula.png");
 
 		if (imageURL != null) {
@@ -112,14 +104,8 @@ public class ChessBoardPanel extends JPanel {
 		// Carrega a imagem da Torre Alckmin
 		alckminRookIcon = loadPieceImage("/images/torre-alckmin.png");
 
-		// Carrega a imagem da Torre Haddad
-		haddadRookIcon = loadPieceImage("/images/torre-haddad.png");
-
 		// Carrega a imagem da Torre Tarcísio
 		tarcisioRookIcon = loadPieceImage("/images/torre-tarcisio.png");
-
-		// Carrega a imagem da Torre Eduardo Bolsonaro
-		eduardoRookIcon = loadPieceImage("/images/torre-eduardo.png");
 
 		setLayout(new GridLayout(8, 8));
 
@@ -182,10 +168,10 @@ public class ChessBoardPanel extends JPanel {
 	private void handleSquareClick(int row, int col) {
 
 		ChessPosition clickedPosition = new ChessPosition((char) ('a' + col), 8 - row);
-
+		System.out.println("Clique na posição: " + clickedPosition);
 		// Se já existe uma peça selecionada, tenta movimentá-la.
-		if (selectedPosition != null && possibleMoves[row][col]) {
-
+		if (selectedPosition != null && possibleMoves != null && possibleMoves[row][col]) {
+			
 			try {
 
 				chessMatch.performChessMove(selectedPosition, clickedPosition);
@@ -271,39 +257,33 @@ public class ChessBoardPanel extends JPanel {
 					squares[row][col].setText("");
 					squares[row][col].setIcon(michelleQueenIcon);
 
-				} else if (piece == alckminRook && alckminRookIcon != null) {
+				} else if (piece instanceof Rook
+				        && piece.getColor() == chess.Color.WHITE
+				        && alckminRookIcon != null) {
 
-					// Exibe a Torre Alckmin
-					squares[row][col].setText("");
-					squares[row][col].setIcon(alckminRookIcon);
+				    // Exibe Alckmin nas duas torres brancas
+				    squares[row][col].setText("");
+				    squares[row][col].setIcon(alckminRookIcon);
 
-				} else if (piece == haddadRook && haddadRookIcon != null) {
+				} else if (piece instanceof Rook
+				        && piece.getColor() == chess.Color.BLACK
+				        && tarcisioRookIcon != null) {
 
-					// Exibe a Torre Haddad
-					squares[row][col].setText("");
-					squares[row][col].setIcon(haddadRookIcon);
-
-				} else if (piece == tarcisioRook && tarcisioRookIcon != null) {
-
-					// Exibe a Torre Tarcísio
-					squares[row][col].setText("");
-					squares[row][col].setIcon(tarcisioRookIcon);
-
-				} else if (piece == eduardoRook && eduardoRookIcon != null) {
-
-					// Exibe a Torre Eduardo Bolsonaro
-					squares[row][col].setText("");
-					squares[row][col].setIcon(eduardoRookIcon);
+				    // Exibe Tarcísio nas duas torres pretas
+				    squares[row][col].setText("");
+				    squares[row][col].setIcon(tarcisioRookIcon);
 
 				} else {
 
-					// Exibe as demais peças com símbolos tradicionais
-					squares[row][col].setIcon(null);
-					squares[row][col].setText(getPieceSymbol(piece));
+				    // Exibe as demais peças
+				    squares[row][col].setIcon(null);
+				    squares[row][col].setText(getPieceSymbol(piece));
 				}
 
 				// Destaca os movimentos possíveis
-
+				if (possibleMoves != null && possibleMoves[row][col]) {
+				    squares[row][col].setBackground(POSSIBLE_MOVE);
+				}
 				// Destaca a peça selecionada
 				if (selectedPosition != null && 8 - selectedPosition.getRow() == row
 						&& selectedPosition.getColumn() - 'a' == col) {
