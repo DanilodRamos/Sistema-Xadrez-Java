@@ -42,6 +42,9 @@ public class ChessBoardPanel extends JPanel {
 	private ImageIcon bolsonaroKingIcon;
 	private ImageIcon janjaQueenIcon;
 	private ImageIcon michelleQueenIcon;
+	// Imagens dos cavalos políticos
+	private ImageIcon dilmaKnightIcon;
+	private ImageIcon eduardoKnightIcon;
 	
 	// Imagens das torres políticas
 	private ImageIcon alckminRookIcon;
@@ -101,6 +104,11 @@ public class ChessBoardPanel extends JPanel {
 
 			michelleQueenIcon = new ImageIcon(scaledImage);
 		}
+		// Carrega a imagem do Cavalo Dilma
+		dilmaKnightIcon = loadPieceImage("/images/cavalo-dilma.png");
+
+		// Carrega a imagem do Cavalo Eduardo Bolsonaro
+		eduardoKnightIcon = loadPieceImage("/images/cavalo-eduardo.png");
 		// Carrega a imagem da Torre Alckmin
 		alckminRookIcon = loadPieceImage("/images/torre-alckmin.png");
 
@@ -257,7 +265,22 @@ public class ChessBoardPanel extends JPanel {
 					squares[row][col].setText("");
 					squares[row][col].setIcon(michelleQueenIcon);
 
-				} else if (piece instanceof Rook
+				} else if (piece instanceof Knigth
+				        && piece.getColor() == chess.Color.WHITE
+				        && dilmaKnightIcon != null) {
+
+				    // Exibe Dilma nas duas casas dos cavalos brancos
+				    squares[row][col].setText("");
+				    squares[row][col].setIcon(dilmaKnightIcon);
+
+				} else if (piece instanceof Knigth
+				        && piece.getColor() == chess.Color.BLACK
+				        && eduardoKnightIcon != null) {
+
+				    // Exibe Eduardo Bolsonaro nos dois cavalos pretos
+				    squares[row][col].setText("");
+				    squares[row][col].setIcon(eduardoKnightIcon);
+				}else if (piece instanceof Rook
 				        && piece.getColor() == chess.Color.WHITE
 				        && alckminRookIcon != null) {
 
